@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+/* VIENNA AESTHETICS: ultra-luxury boutique medical aesthetics.
+   Warm alabaster and ivory silk, champagne gold, soft cashmere blush,
+   deep velvety charcoal-espresso for typography and dark sections.
+   NOTE: element rules live in @layer base so Tailwind utilities can
+   override them. Unlayered author CSS would beat the utilities layer. */
+
+@theme {
+  --color-ivory: #fbfbf9;
+  --color-blush: #f5ede6;
+  --color-blush-deep: #efe3d6;
+  --color-gold: #d4af37;
+  --color-gold-deep: #c5a059;
+  --color-gold-text: #7d6218;
+  --color-gold-dark: #6e5614;
+  --color-espresso: #1d1616;
+  --color-espresso-soft: #2a211f;
+  --color-espresso-card: #2e2422;
+  --color-ink: #2b2320;
+  --color-muted: #6e6259;
+  --color-muted-light: #97897d;
+  --color-line: #e8dfd3;
+  --color-line-gold: rgba(212, 175, 55, 0.35);
+
+  --font-display: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: #fbfbf9;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #fbfbf9;
+    color: #2b2320;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: #1d1616;
+    line-height: 1.08;
+    margin: 0;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    font-family: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.35);
+    color: #1d1616;
+  }
+}
+
+@layer components {
+  /* Frosted glass on light grounds */
+  .glass {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 20px 50px -20px rgba(29, 22, 22, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  /* Frosted glass on dark grounds */
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 20px 50px -20px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Gold hairline rule */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(212, 175, 55, 0.7),
+      transparent
+    );
+  }
+
+  /* Soft gold radial glow used behind hero and dark sections */
+  .gold-glow {
+    background: radial-gradient(
+      ellipse 60% 50% at 50% 40%,
+      rgba(212, 175, 55, 0.16),
+      transparent 70%
+    );
+  }
+
+  .gold-glow-soft {
+    background: radial-gradient(
+      ellipse 55% 45% at 50% 50%,
+      rgba(212, 175, 55, 0.1),
+      transparent 70%
+    );
+  }
+}
+
+/* Floating micro-particles: transform and opacity only, GPU friendly.
+   Slow drift, 8 to 14 seconds per loop, staggered. */
+@keyframes particle-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(10px, -46px, 0) scale(1.15);
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-6px, -92px, 0) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.9), rgba(212, 175, 55, 0.15));
+  animation: particle-drift linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Gentle float for the hero glass card: transform only. */
+@keyframes card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.card-float {
+  animation: card-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Slow shimmer on the gold badge dot. */
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+}
+
+.dot-pulse {
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+/* Scroll cue chevron: opacity only. */
+@keyframes cue-fade {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cue-fade {
+  animation: cue-fade 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .particle,
+  .card-float,
+  .dot-pulse,
+  .cue-fade {
+    animation: none !important;
+  }
+}
