@@ -450,21 +450,12 @@ export default function Page() {
               Subtle change, visible glow
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Drag to compare. Lip refreshment, subtle wrinkle smoothing, radiant skin.
+              Tap a treatment to preview the difference. Drag the handle to compare before and
+              after.
             </p>
           </Reveal>
           <Reveal delay={0.1} className="mx-auto mt-10 max-w-3xl">
             <BeforeAfter />
-          </Reveal>
-          <Reveal className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-            {["Lip refreshment", "Subtle wrinkle smoothing", "Radiant skin"].map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full border border-line-gold/60 bg-white/70 px-4 py-2 text-[13px] font-medium text-espresso"
-              >
-                {chip}
-              </span>
-            ))}
           </Reveal>
         </div>
       </section>

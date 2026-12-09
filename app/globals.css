@@ -22,6 +22,9 @@
   --color-muted-light: #97897d;
   --color-line: #e8dfd3;
   --color-line-gold: rgba(212, 175, 55, 0.35);
+  --color-sage: #697561;
+  --color-sage-deep: #4f5c49;
+  --color-sage-soft: #edf1e9;
 
   --font-display: var(--font-cormorant), "Georgia", serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
