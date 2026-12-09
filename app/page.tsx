@@ -312,8 +312,8 @@ export default function Page() {
           <Reveal className="relative mx-auto w-full max-w-md">
             <div className="overflow-hidden rounded-t-[220px] border border-line-gold/60 shadow-[0_40px_80px_-40px_rgba(29,22,22,0.45)]">
               <img
-                src="/images/interior.jpg"
-                alt="A calm, light-filled spa treatment room with a freestanding tub"
+                src="/images/treatment-room.jpg"
+                alt="A bright, clean luxury treatment room with a facial bed and clinical lighting"
                 className="aspect-[4/5] w-full object-cover"
               />
             </div>
@@ -487,7 +487,6 @@ export default function Page() {
                   </p>
                   <p className="mt-1 text-[15px] leading-relaxed">
                     360 Woodland St, Holliston, MA 01746
-                    <span className="block text-ivory/60">Suite / Medical Office</span>
                   </p>
                 </div>
               </div>
@@ -508,9 +507,27 @@ export default function Page() {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
                     Hours
                   </p>
-                  <p className="mt-1 text-[15px] leading-relaxed">
-                    By Appointment (Tuesday - Saturday)
+                  <p className="mt-1 text-[15px] leading-relaxed text-ivory/60">
+                    By Appointment
                   </p>
+                  <ul className="mt-2 space-y-1 text-[15px] leading-relaxed">
+                    <li className="flex justify-between gap-4">
+                      <span>Monday - Thursday</span>
+                      <span className="font-medium">9:00 AM - 6:00 PM</span>
+                    </li>
+                    <li className="flex justify-between gap-4">
+                      <span>Friday</span>
+                      <span className="font-medium">9:00 AM - 7:00 PM</span>
+                    </li>
+                    <li className="flex justify-between gap-4">
+                      <span>Saturday</span>
+                      <span className="font-medium">9:00 AM - 4:00 PM</span>
+                    </li>
+                    <li className="flex justify-between gap-4">
+                      <span>Sunday</span>
+                      <span className="font-medium">Closed</span>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -613,7 +630,7 @@ export default function Page() {
                 (774) 417-1974
               </a>
               <p className="mt-3 text-ivory/60">360 Woodland St, Holliston, MA 01746</p>
-              <p className="mt-1 text-ivory/60">By Appointment (Tuesday - Saturday)</p>
+              <p className="mt-1 text-ivory/60">Mon - Thu 9:00 AM - 6:00 PM, Fri 9:00 AM - 7:00 PM, Sat 9:00 AM - 4:00 PM, Sun Closed</p>
             </div>
           </div>
           <div className="gold-rule mt-12 opacity-60" aria-hidden="true" />
