@@ -151,7 +151,7 @@ export default function Page() {
                   className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-espresso px-7 py-3.5 text-[15px] font-semibold text-ivory shadow-[0_18px_40px_-16px_rgba(29,22,22,0.6)] transition-transform duration-200 active:scale-95 sm:w-auto"
                 >
                   <CalendarCheck className="h-5 w-5" strokeWidth={1.8} />
-                  Book Online (Vagaro)
+                  Book Online
                 </a>
                 <a
                   href="#consultation"
@@ -397,7 +397,7 @@ export default function Page() {
                 rel="noopener noreferrer"
                 className="font-semibold text-gold-text underline-offset-4 hover:underline"
               >
-                Book online on Vagaro
+                Book online
               </a>
             </p>
           </Reveal>
@@ -531,7 +531,7 @@ export default function Page() {
                 Your consultation starts with one tap.
               </p>
               <p className="mt-3 text-[15px] leading-relaxed text-ivory/70">
-                Book a time that suits you on Vagaro, or call and text the studio
+                Book a time that suits you online, or call and text the studio
                 directly. Danielle&apos;s team replies within one business day.
               </p>
               <div className="mt-7 space-y-3">
@@ -542,7 +542,7 @@ export default function Page() {
                   className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-[15px] font-semibold text-espresso transition-transform duration-200 active:scale-95"
                 >
                   <CalendarCheck className="h-5 w-5" strokeWidth={1.8} />
-                  Book Online (Vagaro)
+                  Book Online
                 </a>
                 <div className="grid grid-cols-2 gap-3">
                   <a

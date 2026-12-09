@@ -14,9 +14,10 @@ import { ChevronsLeftRight } from "lucide-react";
    clipped with clip-path inset driven by the same value, so the divider
    and the reveal never drift apart. touch-action pan-y keeps vertical
    page scrolling working over the slider on mobile. Both sides use the
-   SAME photograph of one subject: the Before side is graded muted and
-   flat, the After side full colour and radiant, so the comparison reads
-   as one coherent subject. The footnote below states the preview is
+   SAME photograph of one subject, both in full colour: the Before side
+   is the natural photo, the After side a radiant warm glow, so the
+   comparison reads as one coherent subject. No black-and-white or
+   desaturated grading anywhere. The footnote below states the preview is
    illustrative stock photography, not an actual client. */
 export default function BeforeAfter() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -82,9 +83,9 @@ export default function BeforeAfter() {
       >
         <img
           src="/images/after.jpg"
-          alt="Skin before treatment, shown muted and flat"
+          alt="Skin before treatment, natural full colour"
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ filter: "saturate(0.45) brightness(0.9) contrast(0.92)" }}
+          style={{ filter: "saturate(1) brightness(1)" }}
           draggable={false}
         />
         <motion.div
@@ -96,7 +97,7 @@ export default function BeforeAfter() {
             src="/images/after.jpg"
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
-            style={{ filter: "saturate(1.1) brightness(1.02)" }}
+            style={{ filter: "saturate(1.16) brightness(1.05) contrast(1.02)" }}
             draggable={false}
           />
         </motion.div>
