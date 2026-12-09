@@ -12,7 +12,6 @@ import {
   MessageSquare,
   Phone,
   RefreshCw,
-  Smile,
   Sparkles,
   Sun,
   Waves,
@@ -20,11 +19,12 @@ import {
 } from "lucide-react";
 
 const GOALS = [
-  { id: "lines", label: "Fine Lines & Wrinkles", icon: Waves },
-  { id: "volume", label: "Volume & Lip Restoration", icon: Smile },
-  { id: "texture", label: "Skin Texture & Glow", icon: Sun },
-  { id: "antiaging", label: "Anti-Aging & Preventative", icon: Hourglass },
-  { id: "unsure", label: "Consultation / Not Sure", icon: MessageCircle },
+  { id: "facial", label: "Custom Facial & Glow", icon: Sparkles },
+  { id: "dermaplaning", label: "Dermaplaning & Skin Texture", icon: Sun },
+  { id: "lymphatic", label: "Lymphatic Drainage", icon: Waves },
+  { id: "laser", label: "Laser Hair Removal", icon: Zap },
+  { id: "weight", label: "Weight Management / Body Sculpting", icon: Hourglass },
+  { id: "unsure", label: "Not Sure (Need a Consultation)", icon: MessageCircle },
 ];
 
 const EXPERIENCE = [

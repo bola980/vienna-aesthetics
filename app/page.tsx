@@ -8,14 +8,14 @@ import {
   Check,
   ChevronDown,
   Clock,
-  Dna,
   Flower2,
   MapPin,
   MessageSquare,
   Phone,
   Sparkles,
   Star,
-  Syringe,
+  Waves,
+  Zap,
 } from "lucide-react";
 import Header from "../components/Header";
 import StickyBar from "../components/StickyBar";
@@ -47,62 +47,62 @@ function Eyebrow({ children }: { children: string }) {
 const TREATMENTS = [
   {
     n: "01",
-    icon: Syringe,
-    title: "Advanced Injectables",
-    items: "Botox, Dysport, Dermal Fillers, Sculptra",
-    line: "Smoothing and restoring volume with measured, medical-grade precision.",
+    icon: Sparkles,
+    title: "Custom Facials & Dermaplaning",
+    items: "Deep Cleansing, Dermaplaning, Glow Protocols",
+    line: "Deep cleansing, gentle exfoliation, dermaplaning, and tailored glow protocols.",
     details:
-      "Wrinkle relaxers and dermal fillers placed with measured precision for smooth, natural-looking results. Every dose and placement is planned for your face, never copied from a template.",
-    includes: ["Botox", "Dysport", "Dermal Fillers", "Sculptra"],
+      "A facial built around your skin, not a set menu. Deep cleansing, gentle exfoliation and dermaplaning, finished with a glow protocol matched to what your skin needs that day.",
+    includes: ["Deep Cleansing", "Dermaplaning", "Gentle Exfoliation", "Tailored Glow Protocols"],
   },
   {
     n: "02",
-    icon: Sparkles,
-    title: "Skin Rejuvenation & Lasers",
-    items: "Microneedling, Chemical Peels, Custom Facials",
-    line: "Resurfacing and renewing the skin for a clearer, more even tone.",
+    icon: Waves,
+    title: "Brazilian Lymphatic Drainage",
+    items: "Detox, Fluid Retention, Sculpting",
+    line: "Detoxifying body treatments to reduce fluid retention, sculpt, and restore lightness.",
     details:
-      "Resurfacing treatments that renew the skin's surface for a clearer, brighter, more even tone. Each protocol is matched to your skin type and your schedule.",
-    includes: ["Microneedling", "Chemical Peels", "Custom Facials"],
+      "A gentle, rhythmic drainage treatment that helps the body release retained fluid and feel lighter. Many clients book it before events, after travel, or as part of a regular body care routine.",
+    includes: ["Brazilian Lymphatic Drainage", "Fluid Retention Relief", "Body Sculpting", "Post-Travel Recovery"],
   },
   {
     n: "03",
-    icon: Dna,
-    title: "Collagen & Skin Tightening",
-    items: "Sculptra, PRF, Advanced Cellular Treatments",
-    line: "Supporting the skin's own collagen for firmer, lifted contours.",
+    icon: Zap,
+    title: "Laser Hair Removal",
+    items: "Face, Body, All Skin Types",
+    line: "Safe, comfortable, long-lasting hair reduction tailored to your skin type.",
     details:
-      "Treatments that work with the skin's own collagen to restore firmness and lift over time. Results build gradually, so the change looks like you, rested and refreshed.",
-    includes: ["Sculptra", "PRF", "Advanced Cellular Treatments"],
+      "Laser hair removal planned around your skin type and hair, so sessions stay comfortable and results last. Face and body, with a clear plan from the first visit.",
+    includes: ["Face & Body", "All Skin Types", "Comfortable Sessions", "Long-Lasting Results"],
   },
   {
     n: "04",
     icon: Flower2,
-    title: "Specialized Aesthetics",
-    items: "Lip Enhancement, Jawline Sculpting, Targeted Anti-Aging",
-    line: "Refined contouring shaped to each face, with a light and careful hand.",
+    title: "Weight Management & Body Sculpting",
+    items: "Slimming, Contouring, Personal Plans",
+    line: "Personalized slimming and body contouring protocols built around your goals.",
     details:
-      "Subtle contouring for lips, jawline and targeted areas, shaped to each face. Danielle plans every millimetre with you, so nothing is ever overdone.",
-    includes: ["Lip Enhancement", "Jawline Sculpting", "Targeted Anti-Aging"],
+      "A plan built around your goals and your body, combining slimming and contouring care with honest guidance on what to expect and when.",
+    includes: ["Personalized Slimming Plans", "Body Contouring", "Lymphatic Support", "Ongoing Guidance"],
   },
 ];
 
 const REVIEWS = [
   {
     quote:
-      "Danielle is an absolute artist! She took the time to understand exactly what I wanted and the results are so natural and subtle.",
+      "My skin has never looked this good. Danielle plans every facial around my skin, and the glow lasts for weeks after.",
     name: "Sarah M.",
     town: "Holliston",
   },
   {
     quote:
-      "Clean, professional, and luxurious. Danielle is deeply knowledgeable and explains every step. Highly recommend!",
+      "Clean, calm, and so welcoming. Danielle explains every step of the lymphatic drainage and checks in the whole time. Highly recommend!",
     name: "Jessica R.",
     town: "Natick",
   },
   {
     quote:
-      "The most natural injectables I've ever had. Danielle listens and never overdoes anything.",
+      "The laser sessions were quick and comfortable, and Danielle never rushes anything. She listens first, then plans the treatment around you.",
     name: "Amanda K.",
     town: "Medway",
   },
@@ -137,9 +137,9 @@ export default function Page() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                Bespoke medical aesthetics and advanced anti-aging treatments curated by
-                Danielle Almeida dos Santos. Designed to enhance your natural harmony with
-                subtle, medical-grade precision.
+                Personalized skincare, body care, and laser treatments curated by
+                Danielle Almeida dos Santos. Custom facials, Brazilian lymphatic
+                drainage, and body sculpting, all planned around you and your skin.
               </p>
             </Reveal>
             <Reveal delay={0.24}>
@@ -180,7 +180,7 @@ export default function Page() {
                 <Stars />
               </div>
               <p className="mt-2 text-[13px] font-medium text-muted">
-                83+ Verified Reviews - Top Rated Med Spa
+                83+ Verified Reviews - Top Rated in Holliston
               </p>
             </div>
           </Reveal>
@@ -200,8 +200,8 @@ export default function Page() {
               Care shaped around you
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Four focused categories, each planned for the person in the chair. Every
-              protocol is bespoke, every result kept natural.
+              Four focused services, each planned around you. Every protocol is
+              personal, every result kept natural.
             </p>
           </Reveal>
 
@@ -332,15 +332,15 @@ export default function Page() {
                 Danielle Almeida dos Santos
               </p>
               <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-                Guided by Danielle Almeida dos Santos, Vienna Aesthetics blends advanced
-                medical aesthetic techniques with an artistic, tailored approach. Every face
-                is unique, every protocol is bespoke.
+                Guided by Danielle Almeida dos Santos, Vienna Aesthetics pairs skilled,
+                hands-on care with a warm, personal approach. Every face is unique,
+                every protocol is planned around the person in the chair.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <ul className="mt-7 space-y-3.5">
                 {[
-                  "Advanced Medical Aesthetic Certification",
+                  "Licensed Esthetician in Massachusetts",
                   "Clean Clinical Standards",
                   "100% Customized Treatment Plans",
                 ].map((item) => (
@@ -507,9 +507,6 @@ export default function Page() {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
                     Hours
                   </p>
-                  <p className="mt-1 text-[15px] leading-relaxed text-ivory/60">
-                    By Appointment
-                  </p>
                   <ul className="mt-2 space-y-1 text-[15px] leading-relaxed">
                     <li className="flex justify-between gap-4">
                       <span>Monday - Thursday</span>
@@ -595,7 +592,7 @@ export default function Page() {
                 </span>
               </div>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory/60">
-                Bespoke medical aesthetics and advanced anti-aging treatments in
+                Personalized skincare, body care, and laser treatments in
                 Holliston, Massachusetts.
               </p>
             </div>

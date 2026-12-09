@@ -12,7 +12,7 @@ import { ChevronsLeftRight } from "lucide-react";
 
 /* Interactive results gallery. The visitor picks a treatment and the
    before/after slide swaps to that treatment, so she can preview what
-   each treatment does. Lip Filler is the default. Each treatment uses
+   each treatment does. Radiant Skin Glow is the default. Each treatment uses
    its OWN licensed stock photo, both sides in full colour: the Before
    side is the natural photo, the After side the same photo with a
    radiant warm glow. No black-and-white or desaturated grading anywhere.
@@ -25,21 +25,6 @@ import { ChevronsLeftRight } from "lucide-react";
    vertical page scrolling working over the slider on mobile. */
 const TREATMENTS = [
   {
-    id: "lips",
-    label: "Lip Filler",
-    image: "/images/lips.jpg",
-    alt: "Soft natural lips with a full colour pink finish",
-    caption: "Soft, natural volume. Lips that look like yours, only fuller.",
-    position: "50% 40%",
-  },
-  {
-    id: "wrinkles",
-    label: "Wrinkle Smoothing",
-    image: "/images/smooth.jpg",
-    alt: "Smooth radiant skin in a close portrait",
-    caption: "Lines look softer. Skin looks rested and smooth.",
-  },
-  {
     id: "glow",
     label: "Radiant Skin Glow",
     image: "/images/glow.jpg",
@@ -47,11 +32,26 @@ const TREATMENTS = [
     caption: "Skin looks bright, fresh and healthy.",
   },
   {
-    id: "jawline",
-    label: "Jawline Sculpting",
-    image: "/images/jawline.jpg",
-    alt: "Defined jawline in a warm golden sunlight profile",
-    caption: "A clean, defined jawline and profile.",
+    id: "dermaplaning",
+    label: "Dermaplaning & Texture",
+    image: "/images/smooth.jpg",
+    alt: "Smooth radiant skin in a close portrait",
+    caption: "Skin feels smooth and looks refined, with a soft, even texture.",
+  },
+  {
+    id: "contouring",
+    label: "Body Contouring",
+    image: "/images/body-contouring.jpg",
+    alt: "A fit woman in beige activewear standing tall with a hand on her waist",
+    caption: "A toned, sculpted silhouette from lymphatic and body care.",
+    position: "50% 30%",
+  },
+  {
+    id: "laser",
+    label: "Smooth Laser Skin",
+    image: "/images/laser-smooth.jpg",
+    alt: "Smooth, silky legs with soft skin after laser care",
+    caption: "Clear, silky-smooth skin that stays that way.",
   },
 ];
 

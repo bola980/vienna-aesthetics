@@ -18,13 +18,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Vienna Aesthetics | Medical Spa in Holliston, MA",
+  title: "Vienna Aesthetics | Skincare & Body Care in Holliston, MA",
   description:
-    "Bespoke medical aesthetics and advanced anti-aging treatments in Holliston, MA, curated by Danielle Almeida dos Santos. 5.0 stars on Google and Vagaro with 83+ verified client reviews. Call or text (774) 417-1974.",
+    "Personalized skincare, body care, and laser treatments in Holliston, MA, curated by Danielle Almeida dos Santos. 5.0 stars on Google and Vagaro with 83+ verified client reviews. Call or text (774) 417-1974.",
   openGraph: {
     title: "Vienna Aesthetics | The Art of Refined Natural Aesthetics",
     description:
-      "Bespoke medical aesthetics and advanced anti-aging treatments in Holliston, MA. 5.0 stars, 83+ verified reviews. Book online or request a consultation.",
+      "Personalized skincare, body care, and laser treatments in Holliston, MA. 5.0 stars, 83+ verified reviews. Book online or request a consultation.",
     type: "website",
   },
 };
