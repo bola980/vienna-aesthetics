@@ -137,7 +137,7 @@ export default function BeforeAfter() {
         role="tablist"
         aria-label="Treatments to preview"
         onKeyDown={onTabKeyDown}
-        className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="grid grid-cols-2 gap-2 sm:flex sm:gap-2 sm:overflow-x-auto sm:pb-1 sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden"
       >
         {TREATMENTS.map((t, i) => (
           <button
@@ -153,8 +153,8 @@ export default function BeforeAfter() {
             onClick={() => select(i)}
             className={
               i === active
-                ? "min-h-[44px] shrink-0 whitespace-nowrap rounded-full bg-sage px-5 text-sm font-semibold text-ivory shadow-[0_10px_24px_-10px_rgba(105,117,97,0.7)] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-sage-deep focus:ring-offset-2 focus:ring-offset-ivory active:scale-95"
-                : "min-h-[44px] shrink-0 whitespace-nowrap rounded-full border border-line-gold/60 bg-white/70 px-5 text-sm font-medium text-espresso transition-colors duration-200 hover:border-sage focus:outline-none focus:ring-2 focus:ring-sage focus:ring-offset-2 focus:ring-offset-ivory active:scale-95"
+                ? "min-h-[44px] w-full rounded-full bg-sage px-3 text-[13px] font-semibold text-ivory shadow-[0_10px_24px_-10px_rgba(105,117,97,0.7)] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-sage-deep focus:ring-offset-2 focus:ring-offset-ivory active:scale-95 sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-5 sm:text-sm"
+                : "min-h-[44px] w-full rounded-full border border-line-gold/60 bg-white/70 px-3 text-[13px] font-medium text-espresso transition-colors duration-200 hover:border-sage focus:outline-none focus:ring-2 focus:ring-sage focus:ring-offset-2 focus:ring-offset-ivory active:scale-95 sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-5 sm:text-sm"
             }
           >
             {t.label}
