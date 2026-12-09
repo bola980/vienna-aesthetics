@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   CalendarCheck,
@@ -49,6 +51,9 @@ const TREATMENTS = [
     title: "Advanced Injectables",
     items: "Botox, Dysport, Dermal Fillers, Sculptra",
     line: "Smoothing and restoring volume with measured, medical-grade precision.",
+    details:
+      "Wrinkle relaxers and dermal fillers placed with measured precision for smooth, natural-looking results. Every dose and placement is planned for your face, never copied from a template.",
+    includes: ["Botox", "Dysport", "Dermal Fillers", "Sculptra"],
   },
   {
     n: "02",
@@ -56,6 +61,9 @@ const TREATMENTS = [
     title: "Skin Rejuvenation & Lasers",
     items: "Microneedling, Chemical Peels, Custom Facials",
     line: "Resurfacing and renewing the skin for a clearer, more even tone.",
+    details:
+      "Resurfacing treatments that renew the skin's surface for a clearer, brighter, more even tone. Each protocol is matched to your skin type and your schedule.",
+    includes: ["Microneedling", "Chemical Peels", "Custom Facials"],
   },
   {
     n: "03",
@@ -63,6 +71,9 @@ const TREATMENTS = [
     title: "Collagen & Skin Tightening",
     items: "Sculptra, PRF, Advanced Cellular Treatments",
     line: "Supporting the skin's own collagen for firmer, lifted contours.",
+    details:
+      "Treatments that work with the skin's own collagen to restore firmness and lift over time. Results build gradually, so the change looks like you, rested and refreshed.",
+    includes: ["Sculptra", "PRF", "Advanced Cellular Treatments"],
   },
   {
     n: "04",
@@ -70,6 +81,9 @@ const TREATMENTS = [
     title: "Specialized Aesthetics",
     items: "Lip Enhancement, Jawline Sculpting, Targeted Anti-Aging",
     line: "Refined contouring shaped to each face, with a light and careful hand.",
+    details:
+      "Subtle contouring for lips, jawline and targeted areas, shaped to each face. Danielle plans every millimetre with you, so nothing is ever overdone.",
+    includes: ["Lip Enhancement", "Jawline Sculpting", "Targeted Anti-Aging"],
   },
 ];
 
@@ -95,6 +109,8 @@ const REVIEWS = [
 ];
 
 export default function Page() {
+  const [openCard, setOpenCard] = useState<number | null>(null);
+
   return (
     <div id="top" className="relative">
       <Header />
@@ -192,9 +208,25 @@ export default function Page() {
           <div className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5">
             {TREATMENTS.map((t, i) => {
               const Icon = t.icon;
+              const open = openCard === i;
               return (
                 <Reveal key={t.n} delay={i * 0.07}>
-                  <article className="glass group h-full rounded-[28px] p-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-7">
+                  <article
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={open}
+                    aria-label={`${t.title}, tap to ${open ? "hide" : "view"} details`}
+                    onClick={() => setOpenCard(open ? null : i)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setOpenCard(open ? null : i);
+                      }
+                    }}
+                    className={`glass group h-full cursor-pointer rounded-[28px] p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-line-gold focus:outline-none focus:ring-2 focus:ring-gold sm:p-7 ${
+                      open ? "border-line-gold shadow-[0_28px_60px_-24px_rgba(29,22,22,0.35)]" : ""
+                    }`}
+                  >
                     <div className="flex items-start justify-between">
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line-gold/50 bg-blush text-gold-text">
                         <Icon className="h-6 w-6" strokeWidth={1.6} />
@@ -210,6 +242,52 @@ export default function Page() {
                       {t.items}
                     </p>
                     <p className="mt-3 text-[15px] leading-relaxed text-muted">{t.line}</p>
+
+                    <AnimatePresence initial={false}>
+                      {open && (
+                        <motion.div
+                          key="details"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="gold-rule mt-5 opacity-70" aria-hidden="true" />
+                          <p className="mt-5 text-[15px] leading-relaxed text-muted">
+                            {t.details}
+                          </p>
+                          <ul className="mt-4 space-y-2">
+                            {t.includes.map((inc) => (
+                              <li key={inc} className="flex items-center gap-2.5 text-[15px] text-espresso">
+                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blush text-gold-text">
+                                  <Check className="h-3 w-3" strokeWidth={3} />
+                                </span>
+                                {inc}
+                              </li>
+                            ))}
+                          </ul>
+                          <a
+                            href={VAGARO_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-espresso px-5 text-sm font-semibold text-ivory transition-transform duration-200 active:scale-95"
+                          >
+                            Book this treatment
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </a>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    <span className="mt-5 flex min-h-11 items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-gold-text">
+                      {open ? "Hide details" : "View details"}
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+                        strokeWidth={2.2}
+                      />
+                    </span>
                   </article>
                 </Reveal>
               );
@@ -493,10 +571,21 @@ export default function Page() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className="font-display text-3xl font-semibold text-ivory">Vienna</p>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">
-                Aesthetics
-              </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/logo.png"
+                  alt="Vienna Aesthetics logo"
+                  className="h-11 w-11 shrink-0"
+                  width={44}
+                  height={44}
+                />
+                <span>
+                  <p className="font-display text-3xl font-semibold leading-none text-ivory">Vienna</p>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">
+                    Aesthetics
+                  </p>
+                </span>
+              </div>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory/60">
                 Bespoke medical aesthetics and advanced anti-aging treatments in
                 Holliston, Massachusetts.
